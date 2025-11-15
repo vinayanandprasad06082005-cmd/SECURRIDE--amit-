@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The NeuraCare Symbiote - Presentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Title Slide */
+        .title-slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .neural-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.1;
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(99, 102, 241, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(168, 85, 247, 0.3) 0%, transparent 50%);
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #a5b4fc;
+            margin-bottom: 2rem;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            color: #c7d2fe;
+            font-style: italic;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Section Styles */
+        .section {
+            min-height: 100vh;
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            color: #818cf8;
+            border-left: 5px solid #6366f1;
+            padding-left: 20px;
+        }
+
+        .content-box {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .content-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .content-box h3 {
+            font-size: 1.8rem;
+            color: #a5b4fc;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .content-box p {
+            font-size: 1.1rem;
+            color: #e0e7ff;
+            line-height: 1.8;
+        }
+
+        /* Three Pillars Grid */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .pillar-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+            border-radius: 15px;
+            padding: 30px;
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .pillar-number {
+            font-size: 3rem;
+            font-weight: 800;
+            color: rgba(99, 102, 241, 0.3);
+            margin-bottom: 10px;
+        }
+
+        .pillar-title {
+            font-size: 1.5rem;
+            color: #818cf8;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .pillar-content {
+            color: #c7d2fe;
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        .feature-item {
+            background: rgba(99, 102, 241, 0.1);
+            padding: 15px 20px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border-left: 3px solid #6366f1;
+        }
+
+        .feature-item strong {
+            color: #a5b4fc;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 30px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .comparison-table td {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .highlight-best {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.2) 0%, rgba(16, 185, 129, 0.2) 100%);
+            font-weight: 600;
+        }
+
+        /* Problem Statement */
+        .problem-box {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(220, 38, 38, 0.1) 100%);
+            border: 2px solid rgba(239, 68, 68, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .problem-box h3 {
+            color: #fca5a5;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        /* Solution Box */
+        .solution-box {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+            border: 2px solid rgba(34, 197, 94, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .solution-box h3 {
+            color: #86efac;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        /* Loop Diagram */
+        .loop-container {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 40px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .loop-item {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(168, 85, 247, 0.2) 100%);
+            border-radius: 50%;
+            width: 200px;
+            height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            border: 3px solid #6366f1;
+            position: relative;
+        }
+
+        .loop-item::after {
+            content: '→';
+            position: absolute;
+            right: -40px;
+            font-size: 2rem;
+            color: #818cf8;
+        }
+
+        .loop-item:last-child::after {
+            content: '↻';
+            right: auto;
+            top: -40px;
+        }
+
+        .loop-label {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #a5b4fc;
+            margin-bottom: 10px;
+        }
+
+        .loop-desc {
+            font-size: 0.9rem;
+            color: #c7d2fe;
+        }
+
+        /* Ethical Warning */
+        .warning-box {
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.1) 0%, rgba(245, 158, 11, 0.1) 100%);
+            border: 2px solid rgba(251, 191, 36, 0.5);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+        }
+
+        .warning-box h3 {
+            color: #fcd34d;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .warning-box p {
+            color: #fef3c7;
+            font-size: 1.1rem;
+        }
+
+        /* Key Features List */
+        .features-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .features-list li {
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 10px;
+            border-left: 4px solid #6366f1;
+            font-size: 1.1rem;
+            color: #e0e7ff;
+        }
+
+        .features-list li::before {
+            content: '✓';
+            color: #86efac;
+            font-weight: bold;
+            margin-right: 10px;
+            font-size: 1.3rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .loop-item::after {
+                display: none;
+            }
+
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 10px;
+            }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-20px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid #818cf8;
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: #818cf8;
+            border-radius: 50%;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes scroll {
+            0% {
+                opacity: 1;
+                top: 10px;
+            }
+            100% {
+                opacity: 0;
+                top: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Title Slide -->
+    <div class="title-slide">
+        <div class="neural-bg"></div>
+        <h1>The NeuraCare Symbiote</h1>
+        <p class="subtitle">The Closed-Loop Homeostatic System</p>
+        <p class="tagline">"Not just monitoring stress — actively regulating it, before you even notice."</p>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </div>
+
+    <!-- Problem Statement -->
+    <div class="section">
+        <div class="container">
+            <h2 class="section-title">The Problem</h2>
+            
+            <div class="problem-box">
+                <h3>The Burnout Crisis</h3>
+                <p>A burnt-out person has the least amount of one critical resource: <strong>Energy</strong>.</p>
+                <p style="margin-top: 15px;">Traditional solutions require the user to:</p>
+                <ul class="features-list" style="margin-top: 20px;">
+                    <li>Open an app and manually check-in</li>
+                    <li>Read and respond to alerts</li>
+                    <li>Make conscious decisions about their wellbeing</li>
+                    <li>Follow through with recommended exercises</li>
+                </ul>
+                <p style="margin-top: 20px; font-size: 1.2rem; color: #fca5a5; font-weight: 600;">
+                    But when you're burnt out, you ignore the alerts. You don't have the energy to act.
+                </p>
+            </div>
+
+            <div class="solution-box">
+                <h3>The Paradigm Shift</h3>
+                <p>What if the system didn't just <em>alert</em> you about stress?</p>
+                <p style="margin-top: 15px; font-size: 1.3rem; font-weight: 600;">
+                    What if it <strong>auto-regulated</strong> your stress, without you even knowing?
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Core Concept -->
+    <div class="section">
+        <div class="container">
+            <h2 class="section-title">The Core Concept</h2>
+            
+            <div class="content-box">
+                <h3>From Proactive to Homeostatic</h3>
+                <p>The NeuraCare Symbiote is not a <strong>proactive system</strong> (that alerts you). It's a <strong>homeostatic system</strong> (that balances you).</p>
+                <p style="margin-top: 20px;">Its goal is not to tell you that you're stressed. Its goal is to <strong>pull you out of stress</strong>, automatically and subtly, without conscious awareness.</p>
+            </div>
+
+            <div class="content-box">
+                <h3>The Closed-Loop System</h3>
+                <p>This is a three-phase continuous loop that runs in the background:</p>
+                
+                <div class="loop-container">
+                    <div class="loop-item">
+                        <div class="loop-label">Loop 1</div>
+                        <div class="loop-desc"><strong>READ</strong><br>Real-time biometric monitoring</div>
+                    </div>
+                    <div class="loop-item">
+                        <div class="loop-label">Loop 2</div>
+                        <div class="loop-desc"><strong>ANALYZE</strong><br>AI detects stress patterns</div>
+                    </div>
+                    <div class="loop-item">
+                        <div class="loop-label">Loop 3</div>
+                        <div class="loop-desc"><strong>WRITE</strong><br>Automatic intervention</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Three Pillars -->
+    <div class="section">
+        <div class="container">
+            <h2 class="section-title">The Three Pillars</h2>
+            
+            <div class="pillars-grid">
+                <!-- Pillar 1 -->
+                <div class="pillar-card">
+                    <div class="pillar-number">01</div>
+                    <div class="pillar-title">The 'Read'</div>
+                    <div class="pillar-content">
+                        <p style="margin-bottom: 15px;"><strong>Real-Time Biometric Stream</strong></p>
+                        <p>Advanced neural tech (earbud, headband, or smartwatch) continuously monitors:</p>
+                        <ul style="margin-top: 10px; margin-left: 20px;">
+                            <li>Heart Rate Variability (HRV)</li>
+                            <li>Sleep patterns</li>
+                            <li>Electro-dermal Activity (EDA)</li>
+                            <li>Basic EEG (brainwave patterns)</li>
+                        </ul>
+                        <p style="margin-top: 15px; font-style: italic; color: #a5b4fc;">
+                            The AI knows every second when your sympathetic nervous system (fight-or-flight) is activating.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="pillar-card">
+                    <div class="pillar-number">02</div>
+                    <div class="pillar-title">The 'Write'</div>
+                    <div class="pillar-content">
+                        <p style="margin-bottom: 15px;"><strong>Active Neuro-Modulation</strong></p>
+                        <p>When stress is detected, the system acts automatically:</p>
+                        
+                        <div class="feature-item">
+                            <strong>Auditory Modulation</strong>
+                            Sub-perceptual binaural beats and isochronic tones entrain your brainwaves to calm states (Alpha/Theta). You think it's background music; the AI is tuning your brain.
+                        </div>
+
+                        <div class="feature-item">
+                            <strong>Information Shield</strong>
+                            AI automatically snoozes non-essential notifications, social media, news, and low-priority emails. A digital shield protects your focus.
+                        </div>
+
+                        <div class="feature-item">
+                            <strong>Sensory Environment Control</strong>
+                            Connected to smart lights and thermostat, the AI subtly dims lights by 5% and shifts to warmer tones. Imperceptible, but calming.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="pillar-card">
+                    <div class="pillar-number">03</div>
+                    <div class="pillar-title">The 'Core'</div>
+                    <div class="pillar-content">
+                        <p style="margin-bottom: 15px;"><strong>The Homeostatic AI</strong></p>
+                        <p>This system has no user interface. No check-in buttons. No app to open.</p>
+                        <p style="margin-top: 15px;">It's a <strong>"set it and forget it"</strong> system.</p>
+                        <p style="margin-top: 15px;">You wear your neural tech in the morning, and the AI becomes your <strong>digital nervous system</strong>.</p>
+                        <p style="margin-top: 15px; font-weight: 600; color: #86efac;">
+                            Single Target: Keep the human in the 'calm/focused' homeostasis zone 70% of the time.
+                        </p>
+                        <p style="margin-top: 15px; font-style: italic;">
+                            Dashboard: Just one switch — [ON / OFF]
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="section">
+        <div class="container">
+            <h2 class="section-title">Evolution of Solutions</h2>
+            
+            <div style="overflow-x: auto;">
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Feature</th>
+                            <th>Phase 2<br>(Reactive App)</th>
+                            <th>Phase 3<br>(Proactive Guardian)</th>
+                            <th class="highlight-best">Best Solution<br>(Homeostatic Symbiote)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Interaction</strong></td>
+                            <td>Reactive: User must initiate</td>
+                            <td>Proactive: App alerts user</td>
+                            <td class="highlight-best">Homeostatic: App fixes automatically</td>
+                        </tr>
+                        <tr>
+                            <td><strong>AI Role</strong></td>
+                            <td>Chatbot (Analyzer)</td>
+                            <td>Guardian (Alerter)</td>
+                            <td class="highlight-best">Symbiote (Regulator)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>User Effort</strong></td>
+                            <td>High: Open app, type, do exercises</td>
+                            <td>Medium: See notification, accept, do exercises</td>
+                            <td class="highlight-best">Zero: Nothing required</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Neural Tech</strong></td>
+                            <td>Just a name/theme</td>
+                            <td>Data reader (watch)</td>
+                            <td class="highlight-best">Data reader AND writer (earbud/haptic)</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Intervention</strong></td>
+                            <td>Manual exercises</td>
+                            <td>Suggested exercises</td>
+                            <td class="highlight-best">Automatic neuro-modulation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>User Awareness</strong></td>
+                            <td>Fully conscious</td>
+                            <td>Alert-based</td>
+                            <td class="highlight-best">Subconscious/Subtle</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Key Features -->
+    <div class="section">
+        <div class="container">
+            <h2 class="section-title">Key Differentiators</h2>
+            
+            <div class="content-box">
+                <h3>What Makes This the "Best" Solution?</h3>
+                
+                <ul class="features-list">
+                    <li><strong>Zero Cognitive Load:</strong> No apps to open, no buttons to press, no decisions to make</li>
+                    <li><strong>Invisible Intervention:</strong> Works in the background without conscious awareness</li>
+                    <li><strong>True Neural Integration:</strong> Reads AND writes to your nervous system</li>
+                    <li><strong>Closed-Loop Automation:</strong> Continuous monitoring, analysis, and intervention</li>
+                    <li><strong>Homeostatic Balance:</strong> Maintains optimal stress levels automatically</li>
+                    <li><strong>Multi-Modal Intervention:</strong> Audio, digital, and environmental modulation</li>
+                    <li><strong>Predictive Prevention:</strong> Stops stress before it becomes overwhelming</li>
+                    <li><strong>Personalized Adaptation:</strong> Learns your unique stress patterns over time</li>
+                </ul>
+            </div>
+
+            <div class="content-box">
+                <h3>The Fusion with Neural Tech</h3>
+                <p>This solution fully realizes the "fused with neural tech" concept:</p>
+                <p style="margin-top: 20px;">The system is not just a <strong>tool</strong> you use. It's an <strong>extension of your nervous system</strong>.</p>
+                <p style="margin-top: 15px;">It doesn't ask for your attention. It <strong>protects</strong> your attention.</p>
+                <p style="margin-top: 15px;">It doesn't wait for you to act. It <strong>acts for you</strong>.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Technical Architecture -->
+    <div class="section">
+        <div class="container">
+            <h2 class="section-title">Technical Architecture</h2>
+            
+            <div class="content-box">
+                <h3>System Components</h3>
+                
+                <div class="feature-item">
+                    <strong>Hardware Layer</strong>
+                    Advanced wearable neural interface (earbud/headband/smartwatch) with multi-sensor array: EEG, HRV, EDA, accelerometer, temperature sensors
+                </div>
+
+                <div class="feature-item">
+                    <strong>Data Processing Layer</strong>
+                    Real-time signal processing and feature extraction. Edge computing for low-latency response (< 100ms)
+                </div>
+
+                <div class="feature-item">
+                    <strong>AI Core</strong>
+                    Machine learning models for stress detection, pattern recognition, and predictive analytics. Personalized adaptation through continuous learning
+                </div>
+
+                <div class="feature-item">
+                    <strong>Intervention Layer</strong>
+                    Multi-modal output system: Auditory (binaural beats, isochronic tones), Digital (notification management), Environmental (IoT integration)
+                </div>
+
+                <div class="feature-item">
+                    <strong>Integration Layer</strong>
+                    APIs for smart home devices, smartphone OS integration, calendar and productivity tools
+                </div>
+            </div>
+
+            <div class="content-box">
+                <h3>Data Flow</h3>
+                <p><strong>1. Continuous Monitoring</strong> → Biometric sensors collect data every second</p>
+                <p style="margin-top: 10px;"><strong>2. Real-Time Analysis</strong> → AI processes signals and detects stress markers</p>
+                <p style="margin-top: 10px;"><strong>3. Threshold Detection</strong> → System identifies when user enters stress zone</p>
+                <p style="margin-top: 10px;"><strong>4. Automatic Intervention</strong> → Multi-modal response activates immediately</p>
+                <p style="margin-top: 10px;"><strong>5. Feedback Loop</strong> → System monitors intervention effectiveness and adapts</p>
+                <p style="margin-top: 10px;"><strong>6. Learning & Optimization</strong> → AI refines models based on outcomes</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Use Cases -->
+    <div class="section">
+        <div class="container">
+            <h2 class="section-title">Real-World Scenarios</h2>
+            
+            <div class="pillars-grid">
+                <div class="content-box">
+                    <h3>Scenario 1: The Overwhelmed Developer</h3>
+                    <p><strong>Situation:</strong> Deep in debugging, stress levels rising, tunnel vision setting in.</p>
+                    <p style="margin-top: 15px;"><strong>System Response:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Detects elevated cortisol markers via HRV</li>
+                        <li>Begins subtle alpha-wave entrainment via earbuds</li>
+                        <li>Dims screen brightness by 10%</li>
+                        <li>Blocks incoming Slack notifications</li>
+                        <li>Adjusts room temperature down 2°F</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #86efac;">Result: Developer stays focused but calm, avoiding burnout spiral.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Scenario 2: The Anxious Executive</h3>
+                    <p><strong>Situation:</strong> Back-to-back meetings, anxiety building, sleep-deprived.</p>
+                    <p style="margin-top: 15px;"><strong>System Response:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Recognizes pre-meeting anxiety pattern</li>
+                        <li>Activates calming soundscape 10 minutes before meeting</li>
+                        <li>Suggests (via subtle haptic) a 2-minute breathing window</li>
+                        <li>Blocks all non-critical emails during meeting</li>
+                        <li>Schedules automatic 15-minute buffer after meeting</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #86efac;">Result: Executive enters meeting calm and focused, performs better.</p>
+                </div>
+
+                <div class="content-box">
+                    <h3>Scenario 3: The Student Cramming</h3>
+                    <p><strong>Situation:</strong> Late-night study session, cognitive overload, diminishing returns.</p>
+                    <p style="margin-top: 15px;"><strong>System Response:</strong></p>
+                    <ul style="margin-left: 20px; margin-top: 10px;">
+                        <li>Detects declining cognitive performance via EEG</li>
+                        <li>Initiates theta-wave stimulation for memory consolidation</li>
+                        <li>Gradually increases blue light filtering</li>
+                        <li>Blocks social media entirely</li>
+                        <li>Suggests optimal sleep window via gentle haptic pulse</li>
+                    </ul>
+                    <p style="margin-top: 15px; font-style: italic; color: #86efac;">Result: Better retention, healthier sleep, improved exam performance.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ethical Considerations -->
+    <div class="section">
+        <div class="container">
+            <h2 class="section-title">Ethical Framework</h2>
+            
+            <div class="warning-box">
+                <h3>⚠️ The Double-Edged Sword</h3>
+                <p>This solution is the "best" precisely because it's the most powerful. But with great power comes great responsibility.</p>
+                <p style="margin-top: 20px;"><strong>The Core Ethical Challenge:</strong> This system manipulates the user's nervous system, even if for their benefit.</p>
+            </div>
+
+            <div class="content-box">
+                <h3>Ethical Safeguards</h3>
+                
+                <div class="feature-item">
+                    <strong>1. Radical Transparency</strong>
+                    Users must have complete visibility into what the system is doing and why. Real-time dashboard showing all interventions and their rationale.
+                </div>
+
+                <div class="feature-item">
+                    <strong>2. User Override Controls</strong>
+                    Absolute user control with instant override capability. Granular settings for each intervention type. Ability to disable specific features while keeping others active.
+                </div>
+
+                <div class="feature-item">
+                    <strong>3. Informed Consent</strong>
+                    Comprehensive onboarding explaining exactly how the system works. Clear communication about data collection and usage. Regular consent re-confirmation.
+                </div>
+
+                <div class="feature-item">
+                    <strong>4. Data Privacy</strong>
+                    All biometric data processed locally on-device. No cloud storage of raw neural data. Encrypted, anonymized aggregate data only for model improvement (opt-in).
+                </div>
+
+                <div class="feature-item">
+                    <strong>5. Safety Limits</strong>
+                    Hard limits on intervention intensity. Medical oversight for neuro-modulation parameters. Automatic shutdown if anomalous patterns detected.
+                </div>
+
+                <div class="feature-item">
+                    <strong>6. Right to Disconnect</strong>
+                    Easy, one-button system disable. No penalties or dark patterns for opting out. Export all personal data on demand.
+                </div>
+            </div>
+
+            <div class="content-box">
+                <h3>The Trust Equation</h3>
+                <p>For this system to be truly "best," it must earn and maintain user trust through:</p>
+                <ul class="features-list">
+                    <li>Demonstrable positive outcomes (reduced stress, improved wellbeing)</li>
+                    <li>Zero adverse effects or manipulation for commercial gain</li>
+                    <li>Open-source core algorithms for community review</li>
+                    <li>Independent third-party audits and certifications</li>
+                    <li>User community governance for feature development</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Implementation Roadmap -->
+    <div class="section">
+        <div class="container">
+            <h2 class="section-title">Implementation Roadmap</h2>
+            
+            <div class="content-box">
+                <h3>Phase 1: Foundation (Months 1-6)</h3>
+                <ul class="features-list">
+                    <li>Develop core biometric monitoring hardware prototype</li>
+                    <li>Build baseline AI models for stress detection</li>
+                    <li>Create basic auditory intervention system</li>
+                    <li>Establish data privacy and security infrastructure</li>
+                    <li>Conduct initial user testing with 100 participants</li>
+                </ul>
+            </div>
+
+            <div class="content-box">
+                <h3>Phase 2: Integration (Months 7-12)</h3>
+                <ul class="features-list">
+                    <li>Develop digital shield (notification management)</li>
+                    <li>Integrate with major smart home platforms</li>
+                    <li>Implement closed-loop feedback system</li>
+                    <li>Refine AI models with real-world data</li>
+                    <li>Expand testing to 1,000 users across diverse demographics</li>
+                </ul>
+            </div>
+
+            <div class="content-box">
+                <h3>Phase 3: Optimization (Months 13-18)</h3>
+                <ul class="features-list">
+                    <li>Advanced neuro-modulation techniques (EEG-based)</li>
+                    <li>Personalized adaptation algorithms</li>
+                    <li>Multi-modal intervention orchestration</li>
+                    <li>Clinical validation studies</li>
+                    <li>Regulatory approval process (FDA/CE)</li>
+                </ul>
+            </div>
+
+            <div class="content-box">
+                <h3>Phase 4: Launch (Months 19-24)</h3>
+                <ul class="features-list">
+                    <li>Manufacturing scale-up</li>
+                    <li>Public beta with 10,000 users</li>
+                    <li>Partner ecosystem development</li>
+                    <li>Marketing and education campaign</li>
+                    <li>Commercial launch</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Market Opportunity -->
+    <div class="section">
+        <div class="container">
+            <h2 class="section-title">Market Opportunity</h2>
+            
+            <div class="content-box">
+                <h3>The Burnout Epidemic</h3>
+                <p><strong>Global Statistics:</strong></p>
+                <ul style="margin-left: 20px; margin-top: 15px; line-height: 2;">
+                    <li>77% of workers experience burnout at their current job</li>
+                    <li>$300 billion annual cost of workplace stress in the US alone</li>
+                    <li>Mental health app market projected to reach $17.5 billion by 2030</li>
+                    <li>Wearable health tech market: $60 billion by 2027</li>
+                </ul>
+            </div>
+
+            <div class="pillars-grid">
+                <div class="content-box">
+                    <h3>Target Markets</h3>
+                    <ul style="margin-left: 20px; margin-top: 15px;">
+                        <li><strong>Corporate Wellness:</strong> B2B sales to enterprises</li>
+                        <li><strong>Healthcare:</strong> Clinical stress management</li>
+                        <li><strong>Education:</strong> Student mental health</li>
+                        <li><strong>High-Performance:</strong> Athletes, executives</li>
+                        <li><strong>Consumer:</strong> Direct-to-consumer wellness</li>
+                    </ul>
+                </div>
+
+                <div class="content-box">
+                    <h3>Competitive Advantage</h3>
+                    <ul style="margin-left: 20px; margin-top: 15px;">
+                        <li>Only true closed-loop system</li>
+                        <li>Zero user effort required</li>
+                        <li>Multi-modal intervention</li>
+                        <li>Proven neuro-modulation tech</li>
+                        <li>Strong ethical framework</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conclusion -->
+    <div class="section">
+        <div class="container">
+            <h2 class="section-title">Conclusion</h2>
+            
+            <div class="content-box">
+                <h3>The Future of Wellbeing</h3>
+                <p style="font-size: 1.2rem; line-height: 1.8;">
+                    The NeuraCare Symbiote represents a fundamental shift in how we approach mental health and stress management.
+                </p>
+                <p style="margin-top: 20px; font-size: 1.1rem;">
+                    It moves beyond reactive apps and proactive alerts to create a truly <strong>homeostatic relationship</strong> between humans and technology.
+                </p>
+                <p style="margin-top: 20px; font-size: 1.1rem;">
+                    This is not just a product. It's a <strong>symbiotic extension of the human nervous system</strong> — designed to keep us in balance, automatically and invisibly.
+                </p>
+            </div>
+
+            <div class="solution-box">
+                <h3>The Vision</h3>
+                <p style="font-size: 1.2rem;">
+                    A world where burnout is prevented before it happens. Where technology doesn't demand our attention, but protects it. Where our devices don't just monitor our health — they actively maintain it.
+                </p>
+                <p style="margin-top: 20px; font-size: 1.3rem; font-weight: 600; text-align: center;">
+                    This is the best solution because it requires nothing from you, yet gives you everything.
+                </p>
+            </div>
+
+            <div style="text-align: center; margin-top: 60px; padding: 40px;">
+                <h2 style="font-size: 2.5rem; color: #818cf8; margin-bottom: 20px;">The NeuraCare Symbiote</h2>
+                <p style="font-size: 1.3rem; color: #a5b4fc; font-style: italic;">
+                    "Your nervous system's silent guardian."
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.content-box, .pillar-card').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
