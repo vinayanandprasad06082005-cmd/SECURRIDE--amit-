@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The NeuraCare Symbiote - Presentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            padding: 60px 20px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #a78bfa;
+            margin-bottom: 20px;
+            font-weight: 300;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.2;
+        }
+
+        .tagline {
+            font-size: 1.5rem;
+            color: #cbd5e1;
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: #94a3b8;
+            max-width: 800px;
+            margin: 0 auto 50px;
+        }
+
+        /* Section Styles */
+        .section {
+            padding: 80px 20px;
+            position: relative;
+        }
+
+        .section-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 60px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Problem Statement */
+        .problem-box {
+            background: rgba(239, 68, 68, 0.1);
+            border-left: 4px solid #ef4444;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+
+        .problem-box h3 {
+            color: #fca5a5;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        /* Three Pillars */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+
+        .pillar-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .pillar-number {
+            font-size: 3rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        .pillar-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: #a78bfa;
+        }
+
+        .pillar-card p {
+            color: #cbd5e1;
+            margin-bottom: 20px;
+        }
+
+        .tech-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .tech-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            color: #94a3b8;
+        }
+
+        .tech-list li:last-child {
+            border-bottom: none;
+        }
+
+        .tech-list strong {
+            color: #a78bfa;
+        }
+
+        /* Comparison Table */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 50px 0;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .comparison-table td {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:nth-child(even) {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .highlight-best {
+            background: rgba(34, 197, 94, 0.1) !important;
+            font-weight: 600;
+            color: #86efac;
+        }
+
+        /* Feature Cards */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 50px 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: #a78bfa;
+        }
+
+        .feature-card p {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+
+        /* Loop Diagram */
+        .loop-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 60px 0;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .loop-step {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 2px solid #667eea;
+            border-radius: 20px;
+            padding: 30px;
+            width: 250px;
+            text-align: center;
+            position: relative;
+        }
+
+        .loop-step::after {
+            content: '→';
+            position: absolute;
+            right: -40px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            color: #667eea;
+        }
+
+        .loop-step:last-child::after {
+            content: '↻';
+            right: auto;
+            left: 50%;
+            top: auto;
+            bottom: -50px;
+            transform: translateX(-50%);
+        }
+
+        .loop-step h4 {
+            color: #a78bfa;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Ethics Section */
+        .ethics-box {
+            background: rgba(251, 191, 36, 0.1);
+            border-left: 4px solid #fbbf24;
+            padding: 30px;
+            border-radius: 12px;
+            margin: 40px 0;
+        }
+
+        .ethics-box h3 {
+            color: #fcd34d;
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+        }
+
+        .ethics-box p {
+            color: #cbd5e1;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border-radius: 30px;
+            margin: 60px 0;
+        }
+
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 1.2rem;
+            color: #cbd5e1;
+            margin-bottom: 40px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .comparison-table {
+                font-size: 0.85rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 12px;
+            }
+
+            .loop-step::after {
+                content: '↓';
+                right: auto;
+                left: 50%;
+                top: auto;
+                bottom: -40px;
+                transform: translateX(-50%);
+            }
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-20px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-10px);
+            }
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid #667eea;
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            width: 6px;
+            height: 6px;
+            background: #667eea;
+            border-radius: 50%;
+            transform: translateX(-50%);
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes scroll {
+            0% {
+                top: 10px;
+                opacity: 1;
+            }
+            100% {
+                top: 30px;
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="subtitle">The Future of Mental Wellness</div>
+            <h1>The NeuraCare<br>Symbiote</h1>
+            <div class="tagline">A Closed-Loop Homeostatic System</div>
+            <div class="hero-description">
+                Beyond alerts. Beyond apps. A neural-fused technology that doesn't just monitor your stress—it automatically regulates it, creating a seamless extension of your nervous system.
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <div class="container">
+        <!-- Problem Statement -->
+        <section class="section">
+            <h2 class="section-title">The Problem</h2>
+            <div class="problem-box">
+                <h3>🔥 The Burnout Paradox</h3>
+                <p>A burnt-out person has the least amount of energy. They will ignore alerts. They will skip notifications. They won't open apps.</p>
+                <p style="margin-top: 15px;"><strong>Traditional solutions fail because they require the one thing a stressed person doesn't have: Energy to act.</strong></p>
+            </div>
+            <p style="text-align: center; font-size: 1.2rem; color: #cbd5e1; margin-top: 30px;">
+                The "best" solution doesn't alert—it <strong style="color: #a78bfa;">auto-regulates</strong>.
+            </p>
+        </section>
+
+        <!-- The Closed-Loop System -->
+        <section class="section">
+            <h2 class="section-title">The Closed-Loop System</h2>
+            <p class="section-subtitle">
+                A homeostatic system that reads, analyzes, and writes—automatically balancing your mental state without conscious intervention.
+            </p>
+            
+            <div class="loop-container">
+                <div class="loop-step">
+                    <h4>Loop 1: READ</h4>
+                    <p>Real-time biometric monitoring (HRV, EDA, EEG)</p>
+                </div>
+                <div class="loop-step">
+                    <h4>Loop 2: ANALYZE</h4>
+                    <p>AI detects stress patterns and threshold breaches</p>
+                </div>
+                <div class="loop-step">
+                    <h4>Loop 3: WRITE</h4>
+                    <p>Automatic, subtle interventions to restore balance</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Three Pillars -->
+        <section class="section">
+            <h2 class="section-title">The Three Pillars</h2>
+            <p class="section-subtitle">
+                The architectural foundation of the NeuraCare Symbiote
+            </p>
+
+            <div class="pillars-grid">
+                <!-- Pillar 1 -->
+                <div class="pillar-card">
+                    <div class="pillar-number">01</div>
+                    <h3>The 'Read'</h3>
+                    <p><strong>Real-Time Biometric Stream</strong></p>
+                    <p>Advanced neural technology continuously monitors your physiological state at unprecedented speed and accuracy.</p>
+                    <ul class="tech-list">
+                        <li><strong>HRV Monitoring:</strong> Heart rate variability tracking</li>
+                        <li><strong>EDA Sensors:</strong> Electro-dermal activity (skin response)</li>
+                        <li><strong>EEG Patterns:</strong> Basic brainwave monitoring</li>
+                        <li><strong>Sleep Quality:</strong> Deep sleep cycle analysis</li>
+                    </ul>
+                    <p style="margin-top: 20px; color: #a78bfa;">
+                        <strong>Result:</strong> AI knows every second when your sympathetic nervous system (fight-or-flight) activates.
+                    </p>
+                </div>
+
+                <!-- Pillar 2 -->
+                <div class="pillar-card">
+                    <div class="pillar-number">02</div>
+                    <h3>The 'Write'</h3>
+                    <p><strong>Active Neuro-Modulation</strong></p>
+                    <p>When stress is detected, the system doesn't ask—it acts. Automatically and subtly.</p>
+                    <ul class="tech-list">
+                        <li><strong>Auditory Modulation:</strong> Sub-perceptual binaural beats and isochronic tones to entrain brainwaves</li>
+                        <li><strong>Information Shield:</strong> Auto-snooze non-essential notifications and digital distractions</li>
+                        <li><strong>Environment Control:</strong> Subtle adjustments to lighting, temperature, and ambiance</li>
+                    </ul>
+                    <p style="margin-top: 20px; color: #a78bfa;">
+                        <strong>Result:</strong> Your brain is tuned to calm states without conscious awareness.
+                    </p>
+                </div>
+
+                <!-- Pillar 3 -->
+                <div class="pillar-card">
+                    <div class="pillar-number">03</div>
+                    <h3>The 'Core'</h3>
+                    <p><strong>The Homeostatic AI</strong></p>
+                    <p>No user interface. No check-in buttons. No app to open. Just a simple ON/OFF switch.</p>
+                    <ul class="tech-list">
+                        <li><strong>Set & Forget:</strong> Wear your neural tech and let AI become your digital nervous system</li>
+                        <li><strong>Single Target:</strong> Keep human in 'calm/focused' zone 70% of the time</li>
+                        <li><strong>Zero Effort:</strong> Complete automation with optional override controls</li>
+                    </ul>
+                    <p style="margin-top: 20px; color: #a78bfa;">
+                        <strong>Result:</strong> A true symbiotic relationship between human and AI.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Features -->
+        <section class="section">
+            <h2 class="section-title">Key Features</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h4>Brainwave Entrainment</h4>
+                    <p>Automatically guides your brain to Alpha/Theta states using imperceptible audio frequencies.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h4>Digital Shield</h4>
+                    <p>AI-powered notification filtering protects your cognitive load during stress peaks.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+                    <h4>Smart Environment</h4>
+                    <p>Seamless integration with smart home devices for ambient stress reduction.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h4>Real-Time Response</h4>
+                    <p>Millisecond-level detection and intervention for immediate stress management.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h4>Privacy First</h4>
+                    <p>All biometric processing happens on-device with encrypted data storage.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h4>Adaptive Learning</h4>
+                    <p>AI learns your unique stress patterns and personalizes interventions over time.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Comparison Table -->
+        <section class="section">
+            <h2 class="section-title">Evolution of Solutions</h2>
+            <p class="section-subtitle">
+                From reactive apps to homeostatic symbiosis
+            </p>
+
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Feature</th>
+                        <th>Phase 2: Reactive App</th>
+                        <th>Phase 3: Proactive Guardian</th>
+                        <th style="background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);">Best: Homeostatic Symbiote</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Interaction</strong></td>
+                        <td>Reactive: User must initiate</td>
+                        <td>Proactive: App alerts user</td>
+                        <td class="highlight-best">Homeostatic: App fixes automatically</td>
+                    </tr>
+                    <tr>
+                        <td><strong>AI Role</strong></td>
+                        <td>Chatbot (Analyzer)</td>
+                        <td>Guardian (Alerter)</td>
+                        <td class="highlight-best">Symbiote (Regulator)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>User Effort</strong></td>
+                        <td>High: Open app, type, do exercises</td>
+                        <td>Medium: See notification, accept, do exercises</td>
+                        <td class="highlight-best">Zero: User does nothing</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Neural Tech</strong></td>
+                        <td>Just a name/theme</td>
+                        <td>Data reader (watch)</td>
+                        <td class="highlight-best">Data reader AND writer (earbud/haptic)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Intervention Speed</strong></td>
+                        <td>Minutes to hours</td>
+                        <td>Seconds to minutes</td>
+                        <td class="highlight-best">Milliseconds to seconds</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Effectiveness</strong></td>
+                        <td>Depends on user motivation</td>
+                        <td>Depends on user response</td>
+                        <td class="highlight-best">Automatic and consistent</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Technical Implementation -->
+        <section class="section">
+            <h2 class="section-title">Technical Architecture</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>Hardware Layer</h4>
+                    <p><strong>Neural Earbuds/Headband:</strong> EEG sensors, bone conduction speakers, haptic feedback</p>
+                    <p><strong>Smartwatch Integration:</strong> HRV, EDA, temperature sensors</p>
+                </div>
+                <div class="feature-card">
+                    <h4>AI Core</h4>
+                    <p><strong>Edge Computing:</strong> On-device ML models for real-time processing</p>
+                    <p><strong>Pattern Recognition:</strong> Stress signature detection algorithms</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Intervention Engine</h4>
+                    <p><strong>Audio DSP:</strong> Binaural beat generation and frequency modulation</p>
+                    <p><strong>Smart Home API:</strong> Integration with IoT devices</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Data Security</h4>
+                    <p><strong>End-to-End Encryption:</strong> All biometric data encrypted at rest and in transit</p>
+                    <p><strong>Local Processing:</strong> No cloud dependency for core functions</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ethics & Transparency -->
+        <section class="section">
+            <h2 class="section-title">Ethical Considerations</h2>
+            <div class="ethics-box">
+                <h3>⚠️ The Power-Responsibility Balance</h3>
+                <p>The NeuraCare Symbiote represents the "best" solution, but it's also the most powerful—and potentially the most concerning.</p>
+                <p style="margin-top: 15px;"><strong>Key Ethical Principles:</strong></p>
+                <ul style="margin-top: 15px; margin-left: 20px; color: #cbd5e1;">
+                    <li style="margin-bottom: 10px;"><strong>Transparency:</strong> Users must understand what the system is doing and why</li>
+                    <li style="margin-bottom: 10px;"><strong>User Control:</strong> Easy override switches and granular permission settings</li>
+                    <li style="margin-bottom: 10px;"><strong>Informed Consent:</strong> Clear explanation of how neuro-modulation works</li>
+                    <li style="margin-bottom: 10px;"><strong>Data Privacy:</strong> Biometric data never leaves the device without explicit permission</li>
+                    <li style="margin-bottom: 10px;"><strong>Audit Logs:</strong> Users can review all interventions taken by the system</li>
+                </ul>
+                <p style="margin-top: 20px; font-style: italic;">
+                    "With great power comes great responsibility. The system manipulates for good, but manipulation requires trust, transparency, and user sovereignty."
+                </p>
+            </div>
+        </section>
+
+        <!-- Use Cases -->
+        <section class="section">
+            <h2 class="section-title">Real-World Applications</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">💼</div>
+                    <h4>Corporate Wellness</h4>
+                    <p>Reduce employee burnout by 60% through automatic stress regulation during work hours.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h4>Student Performance</h4>
+                    <p>Optimize focus and reduce exam anxiety through adaptive cognitive load management.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🏥</div>
+                    <h4>Clinical Therapy</h4>
+                    <p>Complement traditional therapy with 24/7 automated stress intervention.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h4>High-Performance Teams</h4>
+                    <p>Maintain peak cognitive performance in high-stress environments (military, emergency services).</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🧘</div>
+                    <h4>Meditation Enhancement</h4>
+                    <p>Guide users into deeper meditative states through brainwave entrainment.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">😴</div>
+                    <h4>Sleep Optimization</h4>
+                    <p>Automatically adjust environment and audio to improve sleep quality and duration.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta-section">
+            <h2>The Future is Symbiotic</h2>
+            <p>Not a tool. Not an app. An extension of your nervous system.</p>
+            <p style="font-size: 1.5rem; color: #a78bfa; margin-top: 30px;">
+                <strong>The NeuraCare Symbiote</strong>
+            </p>
+            <p style="margin-top: 20px; font-size: 1rem;">
+                Where technology and biology merge to create homeostasis without effort.
+            </p>
+        </section>
+
+        <!-- Footer -->
+        <footer style="text-align: center; padding: 40px 20px; color: #64748b; border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 60px;">
+            <p>© 2025 NeuraCare Symbiote | The Future of Mental Wellness Technology</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">Presentation Document | Confidential</p>
+        </footer>
+    </div>
+
+    <script>
+        // Smooth scrolling for better UX
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(section);
+        });
+    </script>
+</body>
+</html>
